@@ -1,69 +1,73 @@
 <div align="center">
 
+<img src="public/web-app-manifest-192x192.png" width="88" alt="TrackBack logo">
+
 # TrackBack
 
-Performance tracking and feedback for coaches and athletes.
+**Performance tracking and feedback for coaches and athletes.**
 
-<img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" alt="React">
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
-<img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase">
-<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
-<img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chartdotjs&logoColor=white" alt="Chart.js">
-<img src="https://img.shields.io/badge/OpenAI-412991?style=flat&logo=openai&logoColor=white" alt="OpenAI">
-<img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite">
+Athletes log how they feel and how they trained. Coaches see the whole team at a glance,<br>
+send feedback, and get AI insights on who needs attention.
 
-</div>
+[![Stars](https://img.shields.io/github/stars/franciscogfsm/TrackBack?style=flat&color=E3B341)](https://github.com/franciscogfsm/TrackBack/stargazers)
+[![Licence](https://img.shields.io/github/license/franciscogfsm/TrackBack?style=flat&label=licence&color=A42E2B)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/franciscogfsm/TrackBack?style=flat&label=updated&color=2EA043)](https://github.com/franciscogfsm/TrackBack/commits)
+[![Top language](https://img.shields.io/github/languages/top/franciscogfsm/TrackBack?style=flat&color=0969DA)](https://github.com/franciscogfsm/TrackBack)
+[![Website](https://img.shields.io/badge/thetrackback.com-live-2563EB?style=flat)](https://www.thetrackback.com)
+
+### [Open TrackBack](https://www.thetrackback.com)
+
+<sub>For coaches, teams and athletes · Works on phone and desktop</sub>
 
 <br>
 
-**TrackBack** is a performance tracking and feedback platform designed specifically for coaches and athletes. Built to streamline athlete management, deliver targeted feedback, and leverage AI-powered insights for better training outcomes.
+<img src="docs/assets/banner.svg" width="820" alt="TrackBack">
 
----
+</div>
 
-## Features
+## How it works
 
-- **Coach Dashboard** – Manage athletes, monitor progress, and provide structured feedback.
-- **Performance History** – Track training and feedback over time.
-- **AI Insights** – Automatically generate performance highlights and suggestions (Pro & Elite only).
-- **Direct Messaging** – Communicate and log feedback instantly.
-- **Data-Driven** – Built to support evidence-based coaching.
+| 1. Build your team | 2. Athletes check in | 3. Coach with data |
+| --- | --- | --- |
+| Create a team and invite athletes with a join link. | Each athlete fills in a short daily response: training, wellness, how they feel. | The manager dashboard shows trends, records and statistics, and AI insights point out what changed. |
 
----
+## What you get
 
-## Subscription Plans
+- **Coach dashboard.** Every athlete, their latest responses and their progress in one place.
+- **Athlete dashboard.** Daily responses, personal records and history.
+- **Statistics.** Charts over time for performance and wellness.
+- **AI insights.** Highlights and suggestions generated from each athlete's data (Pro and Elite).
+- **Feedback.** Structured feedback and templates, kept with the athlete's history.
 
-| Plan    | Athletes | Features | Price (Monthly) |
-|---------|----------|----------|------------------|
-| Starter | 5        | Basic tools and metrics | €19 |
-| Pro     | 20       | Full history, templates, **AI Insights** | €39 |
-| Elite   | Unlimited| Reports, branding, priority support | €79 |
+## Plans
 
-> *Annual plans available at ~20% discount.*
+| Plan | Athletes | Includes | Monthly |
+| --- | --- | --- | --- |
+| Starter | 5 | Basic analytics and feedback tools | €19 |
+| Pro | 20 | Full history, templates, **AI insights** | €39 |
+| Elite | Unlimited | Reports, branding, priority support | €79 |
 
----
+Annual plans save about 20%.
 
-## Tech Stack
-
-- **Frontend**: Tailwind CSS, React / Next.js
-- **Backend**: Supabase (auth, storage, edge functions)
-- **AI Services**: Resend, custom analytics pipeline
-- **Deployment**: Vercel
-- **Domain**: [thetrackback.com](https://thetrackback.com)
-
----
-
-## How to Run Locally
+## Run it
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/trackback.git
-cd trackback
-
-# 2. Install dependencies
 npm install
-
-# 3. Create an `.env.local` and set your Supabase & Resend keys
-cp .env.example .env.local
-
-# 4. Start the dev server
+cat > .env.local <<'ENV'
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+VITE_OPENAI_API_KEY=your-openai-key
+ENV
 npm run dev
+```
+
+The database schema is in [`supabase/migrations`](supabase/migrations) and the edge functions in
+[`supabase/functions`](supabase/functions).
+
+## Built with
+
+React · TypeScript · Vite · Tailwind CSS · Supabase (auth, database, edge functions) · Chart.js · OpenAI · Vercel
+
+## Licence
+
+[MIT](LICENSE) © Francisco Martins
